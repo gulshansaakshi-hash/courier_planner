@@ -1,0 +1,47 @@
+PHASE 1: DATA
+Parcel  Weight  Priority  Deadline  Dest
+P01     12      2         1.2       C5
+P02     5       4         2.0       C2
+P03     12      9         1.6       C7
+P04     2       1         1.7       C4
+P05     10      10        1.2       C4
+P06     13      9         3.9       C8
+P07     11      5         6.7       C1
+P08     14      3         5.9       C6
+P09     6       3         2.5       C6
+P10     3       2         3.7       C6
+P11     15      6         5.2       C1
+P12     13      8         4.8       C7
+
+PHASE 2: SORTED BY DEADLINE
+ 1. P05  deadline=1.2  priority=10  weight=10
+ 2. P01  deadline=1.2  priority=2  weight=12
+ 3. P03  deadline=1.6  priority=9  weight=12
+ 4. P04  deadline=1.7  priority=1  weight=2
+ 5. P02  deadline=2.0  priority=4  weight=5
+ 6. P09  deadline=2.5  priority=3  weight=6
+ 7. P10  deadline=3.7  priority=2  weight=3
+ 8. P06  deadline=3.9  priority=9  weight=13
+ 9. P12  deadline=4.8  priority=8  weight=13
+10. P11  deadline=5.2  priority=6  weight=15
+11. P08  deadline=5.9  priority=3  weight=14
+12. P07  deadline=6.7  priority=5  weight=11
+
+Knapsack (capacity 30 kg): best priority = 25
+Loaded: P05, P03, P02, P10
+Total weight: 30 / 30 kg
+
+PHASE 3: ROUTE
+  C1: 13.76 km via Depot -> C1
+  C2: 14.19 km via Depot -> C2
+  C3: 4.96 km via Depot -> C3
+  C4: 27.35 km via Depot -> C1 -> C4
+  C5: 28.09 km via Depot -> C1 -> C8 -> C5
+  C6: 23.88 km via Depot -> C1 -> C6
+  C7: 12.92 km via Depot -> C7
+  C8: 20.90 km via Depot -> C1 -> C8
+
+Route: Depot -> C7 -> C4 -> C6 -> C2 -> Depot
+Total distance: 79.70 km
+
+Saved outputs/route_map.png
